@@ -464,8 +464,8 @@ d.querySelectorAll('[data-cookies-open]').forEach(function(x){x.addEventListener
 // dolny pasek na telefonie: dopiero po przewinięciu za przyciski pierwszego ekranu
 var p=d.getElementById('pasek'),cta=d.querySelector('.hero [data-cta], .prod-op [data-cta]'),widac=true;
 function pasek(){var on=!widac&&ck.hidden;p.classList.toggle('on',on);p.setAttribute('aria-hidden',!on);p.querySelectorAll('a').forEach(function(a){a.tabIndex=on?0:-1});d.body.classList.toggle('ma-pasek',on)}
-if(cta&&'IntersectionObserver' in window){new IntersectionObserver(function(e){widac=e[0].isIntersecting||e[0].boundingClientRect.top>0;pasek()}).observe(cta)}
-else{window.addEventListener('scroll',function(){widac=window.scrollY<window.innerHeight*.9;pasek()},{passive:true})}
+var tik=false;function licz(){tik=false;widac=cta?cta.getBoundingClientRect().bottom>0:window.scrollY<window.innerHeight*.9;pasek()}
+window.addEventListener('scroll',function(){if(!tik){tik=true;requestAnimationFrame(licz)}},{passive:true});window.addEventListener('resize',licz);licz();
 })();
 </script>
 </body>
